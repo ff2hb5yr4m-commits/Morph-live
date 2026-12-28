@@ -98,6 +98,20 @@ body:has([data-view=booking].on) .book{display:none}
  .stage h1{font-size:clamp(34px,5vw,54px)}
 }
 @media(max-width:700px){.stage .w{justify-content:flex-start;padding-top:70px}.stage p{font-size:17px}}
+/* neon sign: white-hot tubes, green glow for the logo and links, purple for the headline; it switches on once the intro ends */
+header{border-bottom:2px solid #dcff5c;box-shadow:0 0 8px var(--lime),0 0 26px #b4d90080}
+header .mark img{filter:drop-shadow(0 0 3px var(--lime)) drop-shadow(0 0 10px #b4d900a0)}
+nav a:hover,nav a[aria-current]{color:#e6ff8a;text-shadow:0 0 6px var(--lime),0 0 18px var(--lime);border-color:#dcff5c}
+.stage .tag{color:#e6ff8a;text-shadow:0 0 5px var(--lime),0 0 16px var(--lime),0 0 34px #b4d90099}
+.stage .mark img{filter:drop-shadow(0 0 2px #dcff5c) drop-shadow(0 0 9px var(--lime)) drop-shadow(0 0 30px #b4d900b0)}
+.stage h1{color:#fff;text-shadow:0 0 3px #d9c4ff,0 0 11px var(--violet),0 0 26px var(--violet),0 0 58px #7a35ffcc}
+.stage p:not(.tag){text-shadow:0 1px 8px #000}
+.stage .btn{background:#0a0a0a99;color:#e6ff8a;border-color:#dcff5c;text-shadow:0 0 8px var(--lime);box-shadow:0 0 7px var(--lime),0 0 26px #b4d900a0,inset 0 0 12px #b4d90080}
+.stage .btn:hover{background:var(--lime);color:#0a0a0a;text-shadow:none;box-shadow:0 0 12px var(--lime),0 0 48px var(--lime)}
+html:not(.opening) .stage :is(.tag,.mark,h1,.btn){animation:neon-on 1.5s linear .25s both}
+html:not(.opening) .stage h1{animation-delay:.65s}
+html:not(.opening) .stage .btn{animation-delay:1s}
+@keyframes neon-on{0%,24%{opacity:.12}30%{opacity:.85}38%,54%{opacity:.3}66%,100%{opacity:1}}
 .facts{background:var(--deep);padding:16px 0;font-weight:700;font-size:18px}
 .facts .w{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 48px}
 .facts span{font-weight:400}
