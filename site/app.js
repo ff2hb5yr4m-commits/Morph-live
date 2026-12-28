@@ -104,22 +104,85 @@ quiz.addEventListener('submit', async e => {
   }
 });
 
-// Video: plays inside the page. If the host blocks YouTube frames (as the Claude preview does), the poster comes back with a note
-const player = $('#player'), play = $('#play');
-play.addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.title = 'Morph - Live @ Feel the Music festival 2025';
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.src = 'https://www.youtube.com/embed/7mm_VmPmjg8?autoplay=1&playsinline=1&rel=0';
-  player.replaceChildren(f);
-});
-document.addEventListener('securitypolicyviolation', e => {
-  if (!/^(frame|child)-src/.test(e.effectiveDirective)) return;
-  $('#play') || player.replaceChildren(play);
-  $('#playnote').textContent = 'התצוגה המקדימה חוסמת את YouTube. הנגן יפעל כאן כשהאתר יעלה לאוויר.';
-});
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen = (el, fn) => new IntersectionObserver(es => fn(es[es.length - 1].isIntersecting), { threshold: .3 }).observe(el);
+const setBtn = (b, off, what) => { b.textContent = off ? '▶' : '❚❚'; b.setAttribute('aria-label', (off ? 'הפעלת ' : 'עצירת ') + what); };
+
+// Photo carousel: turns by itself, and by drag, arrows, keys or a click on a side photo
+{
+  const reel = $('#reel'), ring = reel.querySelector('.ring'), pics = [...ring.children], N = pics.length, spin = $('#spin');
+  let pos = 0, inView = false, hold = false, off = calm, from = null;
+  const draw = () => pics.forEach((p, i) => {
+    let d = (((i - pos) % N) + N) % N; if (d > N / 2) d -= N;
+    p.style.setProperty('--d', d.toFixed(3));
+    p.style.zIndex = 50 - Math.round(Math.abs(d) * 10);
+    p.classList.toggle('front', Math.abs(d) < .5);
+  });
+  const turn = n => { pos = Math.round(pos + n); draw(); };
+  draw(); setBtn(spin, off, 'הקרוסלה');
+  seen(reel, v => { inView = v; if (v) pics.forEach(p => p.loading = 'eager'); });
+  let last = 0;
+  setInterval(() => { if (inView && !hold && !off && !from && !document.hidden && Date.now() - last > 2400) turn(1); }, 2600);
+  reel.addEventListener('pointerenter', e => { hold = e.pointerType === 'mouse'; });
+  reel.addEventListener('pointerleave', () => { hold = false; });
+  reel.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { last = Date.now(); turn(+b.dataset.go); } });
+  spin.addEventListener('click', () => { off = !off; hold = false; setBtn(spin, off, 'הקרוסלה'); });
+  reel.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); last = Date.now(); turn(n); } });
+  ring.addEventListener('pointerdown', e => { if (e.button) return; from = { x: e.clientX, pos, v: 0, t: e.timeStamp, lx: e.clientX }; ring.setPointerCapture(e.pointerId); });
+  ring.addEventListener('pointermove', e => {
+    if (!from) return;
+    if (Math.abs(e.clientX - from.x) > 5) reel.classList.add('drag');
+    const w = pics[0].offsetWidth * .74;
+    from.v = (e.clientX - from.lx) / Math.max(1, e.timeStamp - from.t) / w; from.lx = e.clientX; from.t = e.timeStamp;
+    pos = from.pos - (e.clientX - from.x) / w; draw();
+  });
+  const drop = e => {
+    if (!from) return;
+    const f = from; from = null; last = Date.now(); reel.classList.remove('drag');
+    if (e.type === 'pointerup' && Math.abs(e.clientX - f.x) < 6) {
+      const i = pics.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+      pos = f.pos; turn(i < 0 ? 0 : parseFloat(pics[i].style.getPropertyValue('--d')));
+    } else turn(Math.max(-2, Math.min(2, -f.v * 160)));
+  };
+  ring.addEventListener('pointerup', drop); ring.addEventListener('pointercancel', drop);
+}
+
+// Performance video: muted clips from along the show run by themselves; a click opens the full show on YouTube at that moment.
+// Where YouTube is blocked (as in the Claude preview) the cover picture and the link stay
+{
+  const VID = '7mm_VmPmjg8', CLIP = 9000, SPOTS = [.12, .3, .48, .66, .82, .22, .4, .57, .74, .9];
+  const box = $('#player'), link = $('#play'), cut = $('#cut');
+  let yt, ready = false, asked = false, inView = false, off = calm, n = 0, next, show;
+  const at = k => Math.floor((yt.getDuration() || 0) * SPOTS[k % SPOTS.length]);
+  const jump = () => { box.classList.add('jump'); setTimeout(() => { if (ready) yt.seekTo(at(++n), true); }, 350); };
+  const sync = () => {
+    if (!ready) return;
+    if (inView && !off && !document.hidden) yt.playVideo();
+    else { yt.pauseVideo(); clearInterval(next); clearTimeout(show); next = show = 0; box.classList.remove('live', 'jump'); }
+  };
+  const state = e => {
+    if (e.data !== YT.PlayerState.PLAYING) return;
+    if (!inView || off || document.hidden) return sync();
+    cut.hidden = false;
+    setTimeout(() => box.classList.remove('jump'), 250);
+    // the cover stays on until YouTube's own title bar has faded
+    if (!show) show = setTimeout(() => box.classList.add('live'), 3200);
+    if (!next) { if (!n && yt.getCurrentTime() < 5) yt.seekTo(at(0), true); next = setInterval(jump, CLIP); }
+  };
+  const load = () => {
+    if (asked) return; asked = true;
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player('yt', { videoId: VID, playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
+        events: { onReady: () => { ready = true; yt.mute(); const f = yt.getIframe(); f.tabIndex = -1; f.title = 'קטעים מההופעה'; sync(); }, onStateChange: state, onError: () => { off = true; sync(); cut.hidden = true; } } });
+    };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+  };
+  setBtn(cut, off, 'הווידאו'); if (calm) cut.hidden = false;
+  seen(box, v => { inView = v; if (v && !off) load(); sync(); });
+  document.addEventListener('visibilitychange', sync);
+  cut.addEventListener('click', () => { off = !off; setBtn(cut, off, 'הווידאו'); if (!off) load(); sync(); });
+  link.addEventListener('click', () => { const t = ready ? Math.floor(yt.getCurrentTime()) : 0; link.href = 'https://www.youtube.com/watch?v=' + VID + (t > 5 ? '&t=' + t + 's' : ''); });
+}
 
 // Hero video
 const stage = $('.stage'), loop = $('#loop'), intro = $('#intro'), still = $('#still');

@@ -44,15 +44,21 @@ if(!/^#(about|booking|school|questionnaire)$/.test(location.hash)&&!matchMedia('
  <article><b>01</b><h2>Book Morph</h2><p>פסטיבל, מועדון, אירוע פרטי. סט חי שנשמע כמו אף אחד אחר, בנוי סביב הלילה שלכם.</p><a class="btn" href="#booking">קבלת הצעה</a></article>
  <article><b>02</b><h2>ליווי אישי</h2><p>לימודי הפקה ודיג׳יי. אחד-על-אחד עם מישהו שמנגן על במות ולא סתם מציף בתיאוריה</p><a class="btn" href="#school">לפרטי הליווי</a></article>
 </div>
-<div class="w shots">
- <img src="img/show-1.jpg" width="900" height="1350" alt="MORPH מנגן בעמדה מתחת לאלומת אור כחולה" loading="lazy">
- <img src="img/show-2.jpg" width="1500" height="1000" alt="MORPH מנגן בקיטאר אדום על הבמה" loading="lazy">
- <img src="img/show-3.jpg" width="1500" height="1001" alt="MORPH פורש ידיים מול הקהל" loading="lazy">
- <img src="img/show-4.jpg" width="900" height="1312" alt="MORPH מחייך עם אוזניות בעמדה" loading="lazy">
-</div>
+<section class="reel" id="reel" aria-label="תמונות מהופעות" tabindex="0">
+ <div class="ring">
+  <img src="img/show-2.jpg" width="1500" height="1000" alt="MORPH מנגן בקיטאר אדום על הבמה" style="object-position:50% 40%" loading="lazy" draggable="false">
+  <img src="img/show-1.jpg" width="900" height="1350" alt="MORPH מנגן בעמדה מתחת לאלומת אור כחולה" style="object-position:50% 60%" loading="lazy" draggable="false">
+  <img src="img/booking.jpg" width="1600" height="737" alt="MORPH עם הגב למצלמה וידיים באוויר מול הקהל" style="object-position:51% 50%" loading="lazy" draggable="false">
+  <img src="img/show-4.jpg" width="900" height="1312" alt="MORPH מחייך עם אוזניות בעמדה" style="object-position:50% 50%" loading="lazy" draggable="false">
+  <img src="img/show-3.jpg" width="1500" height="1001" alt="MORPH פורש ידיים מול הקהל" style="object-position:50% 40%" loading="lazy" draggable="false">
+  <img src="img/mentor.jpg" width="960" height="1200" alt="MORPH מחזיק את הכובע ומנגן בעמדה" style="object-position:50% 50%" loading="lazy" draggable="false">
+  <img src="img/story.jpg" width="960" height="1200" alt="MORPH יושב ליד קיטאר אדום" style="object-position:50% 50%" loading="lazy" draggable="false">
+ </div>
+ <div class="ctl"><button data-go="-1" aria-label="התמונה הקודמת">❮</button><button id="spin" aria-label="עצירת הקרוסלה">❚❚</button><button data-go="1" aria-label="התמונה הבאה">❯</button></div>
+</section>
 <div class="new"><div class="w">
  <h2>Morph - Live @ Feel the Music festival 2025</h2><h3>חדש</h3>
- <div class="player" id="player"><button class="video" id="play" aria-label="הפעלת הווידאו"><i></i><span id="playnote">לחצו לצפייה בהופעה</span></button></div>
+ <div class="player" id="player"><div id="yt"></div><a class="video" id="play" href="https://www.youtube.com/watch?v=7mm_VmPmjg8" target="_blank" rel="noopener"><i></i><span>לצפייה בהופעה המלאה ב-YouTube</span></a><button id="cut" hidden aria-label="עצירת הווידאו">❚❚</button></div>
 </div></div>
 </section>
 
