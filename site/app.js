@@ -16,7 +16,7 @@ function show() {
 addEventListener('hashchange', show);
 show();
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')));
-// Fold-out link menus: one open at a time; Escape, a click outside or a choice closes them
+// Links menu: Escape, a click outside or a choice closes them
 const folds = $$('.fold').map(f => ({ btn: f.querySelector('button'), list: f.querySelector('ul'), box: f }));
 const setFold = (f, on) => { f.list.classList.toggle('on', on); f.btn.setAttribute('aria-expanded', on); };
 const closeFolds = except => folds.forEach(f => f !== except && setFold(f, false));

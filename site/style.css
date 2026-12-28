@@ -34,10 +34,29 @@ nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
  nav{display:none;width:100%;flex-direction:column;padding-bottom:14px}
  nav.open{display:flex}
 }
-/* floating menus: a column in the corner; an open one grows upward and lifts whatever is above it */
-.folds{position:fixed;z-index:6;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;direction:ltr;pointer-events:none;animation:bob 4s ease-in-out infinite}
-.fold{display:flex;flex-direction:column-reverse;align-items:flex-start}
+/* links menu: a round button with the Morph face; the panel grows out of it and its tiles pop in one by one */
+.folds{position:fixed;z-index:7;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));direction:ltr;animation:bob 4s ease-in-out infinite}
 .folds:hover,.folds:focus-within,.folds:has(.on){animation-play-state:paused}
+.fold button{position:relative;display:block;width:66px;height:66px;padding:0;border-radius:50%;background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;cursor:pointer;box-shadow:0 6px 22px #000c,0 0 26px #c3e10040;transition:background .3s,color .3s,border-color .3s}
+.fold button::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--lime);pointer-events:none;animation:ping 3s ease-out infinite}
+.fold button[aria-expanded=true]::before{display:none}
+@keyframes ping{0%,40%{transform:none;opacity:.8}100%{transform:scale(1.55);opacity:0}}
+.fold button:hover,.fold button[aria-expanded=true]{background:#0a0a0a;color:var(--lime);border-color:var(--lime)}
+.fold button i{position:absolute;inset:0;margin:auto;transition:transform .5s cubic-bezier(.3,1.45,.5,1),opacity .25s}
+.face-i{width:44px;height:40px;background:currentColor;-webkit-mask:url(img/face.png) center/contain no-repeat;mask:url(img/face.png) center/contain no-repeat}
+.fold button:hover .face-i{transform:rotate(-14deg) scale(1.1)}
+.x{width:26px;height:26px;opacity:0;transform:rotate(-180deg) scale(.3);background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.fold button[aria-expanded=true] .face-i{transform:rotate(180deg) scale(.3);opacity:0}
+.fold button[aria-expanded=true] .x{transform:rotate(45deg);opacity:1}
+.fold ul{position:absolute;left:0;bottom:78px;width:min(336px,100vw - 28px);max-height:calc(100svh - 108px);overflow:auto;margin:0;padding:12px;list-style:none;direction:rtl;display:grid;grid-template-columns:repeat(12,1fr);gap:8px;border-radius:28px;background:#0d0d0dfa;border:1px solid #c3e10066;box-shadow:0 18px 50px #000d;visibility:hidden;opacity:0;transform:translateY(40px) scale(.2);transform-origin:33px calc(100% + 45px);transition:transform .3s cubic-bezier(.5,0,.8,.4),opacity .2s .1s,visibility 0s .3s}
+.fold .on{visibility:visible;opacity:1;transform:none;transition:transform .5s cubic-bezier(.25,1.25,.4,1),opacity .2s,visibility 0s}
+.fold li{grid-column:span 3;opacity:0;transform:translateY(18px) scale(.6);transition:transform .15s,opacity .15s}
+.fold .dm{grid-column:span 12}.fold .g{grid-column:span 6}.fold .m{grid-column:span 4}
+.fold .on li{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1) calc(var(--n)*.035s + .12s),opacity .25s calc(var(--n)*.035s + .12s)}
+.fold li a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:74px;border-radius:18px;background:#1c1c1c;border:1px solid #333;color:#fff;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s,border-color .2s,translate .25s}
+.fold li small{display:block;font-size:12px;font-weight:400;color:#bbb;transition:color .2s}
+.fold .dm a,.fold .g a{flex-direction:row;gap:11px;height:56px;font-size:16px}
+.fold .dm a{background:var(--c);border-color:var(--c);color:#0a0a0a;font-size:18px}
 .book{position:fixed;z-index:6;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;height:56px;padding:0 28px;border-radius:28px;background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;font-size:18px;font-weight:700;letter-spacing:.03em;text-decoration:none;box-shadow:0 6px 22px #000c,0 0 26px #c3e10040;transition:background .2s,color .2s,border-color .2s;animation:bob 4s ease-in-out -1s infinite}
 .book:hover{background:#0a0a0a;color:var(--lime);border-color:var(--lime);animation-play-state:paused}
 /* wide screens: a standing tab in the empty right margin, so it never covers the content */
@@ -47,25 +66,13 @@ nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
 /* already on the booking page */
 body:has([data-view=booking].on) .book{display:none}
 @keyframes bob{50%{transform:translateY(-7px)}}
-.fold button{pointer-events:auto;min-width:172px;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 22px;border-radius:28px;white-space:nowrap;background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 22px #000c,0 0 26px #c3e10040;transition:background .2s,color .2s,border-color .2s}
-.fold svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
-.fold button:hover,.fold button[aria-expanded=true]{background:#0a0a0a;color:var(--lime);border-color:var(--lime)}
-.fold button[aria-expanded=true] svg{transform:rotate(-14deg) scale(1.12)}
-.fold ul{--e:cubic-bezier(.45,.05,.2,1);display:flex;flex-direction:column-reverse;margin:0;padding:0;list-style:none;visibility:hidden;transition:visibility 0s .5s}
-/* each row opens its own height, so the column glides instead of jumping */
-.fold li{height:0;opacity:0;transform:translateY(22px) scale(.8);transform-origin:0 100%;transition:height .45s var(--e),transform .3s ease-in calc((3 - var(--n))*.03s),opacity .2s calc((3 - var(--n))*.03s)}
-.fold li a{display:flex;align-items:center;gap:12px;width:172px;height:46px;padding:0 18px;white-space:nowrap;border-radius:23px;background:#161616;border:1px solid #4a4a4a;box-shadow:0 4px 16px #000a;font-weight:700;text-decoration:none;transition:background .2s,color .2s,border-color .2s,translate .3s var(--e)}
 .fold li i,.soc i{flex:none;width:22px;height:22px;background:var(--c);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.fold li a:hover,.fold li a:focus-visible{background:var(--c);border-color:var(--c);color:#0a0a0a;translate:6px 0}
-.fold li a:hover i,.fold li a:focus-visible i{background:#0a0a0a}
-.fold .on{visibility:visible;transition-delay:0s}
-.fold .on li{height:54px;opacity:1;transform:none;transition:height .55s var(--e),transform .6s cubic-bezier(.3,1.45,.5,1) calc(var(--n)*.08s + .1s),opacity .3s calc(var(--n)*.08s + .1s)}
-.fold .on a{pointer-events:auto}
+.fold li a:hover,.fold li a:focus-visible{background:var(--c);border-color:var(--c);color:#0a0a0a;translate:0 -3px}
+.fold .dm i,.fold li a:hover i,.fold li a:focus-visible i{background:#0a0a0a}
+.fold li a:hover small,.fold li a:focus-visible small{color:#0a0a0a}
 @media(max-width:700px){
  .book{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));padding:0 24px;font-size:17px}
  .folds{left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
- .fold button{width:56px;min-width:0;padding:0;border-radius:50%}
- .fold button span{display:none}
  /* out of the way while someone types in a form */
  body:has(:is(textarea,select,input:not([type=radio],[type=checkbox])):focus) :is(.folds,.book){visibility:hidden}
 }

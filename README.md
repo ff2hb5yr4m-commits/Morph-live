@@ -7,7 +7,7 @@ The site at https://morph-live.com. Plain HTML, CSS and JavaScript, with no buil
 - `site/app.js`: menu, forms, hero video and YouTube player
 - `site/questions.js`: the questionnaire. Its questions and ids must match the Google Form that receives the answers
 - `site/media/`: hero videos (`intro.mp4` plays once, then `loop-d.mp4` on computers or `loop-m.mp4` on phones)
-- `site/img/`: logos, photos and the icons of the fold-out menus
+- `site/img/`: logos, photos and the icons of the links menu
 - `site/_headers`: keeps the site out of search engines for now. Remove the `X-Robots-Tag` line at launch
 - `wrangler.jsonc`: Cloudflare settings (project `morph-live`)
 
