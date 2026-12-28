@@ -9,8 +9,8 @@ a{color:inherit}
 [hidden]{display:none!important}
 .w{width:min(1140px,100% - 40px);margin-inline:auto}
 .lime{color:var(--lime)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 30px;background:var(--lime);color:#0a0a0a;border:1px solid var(--ink);font:inherit;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.btn:hover{background:#0a0a0a;color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 32px;border-radius:99px;background:var(--lime);color:#0a0a0a;border:2px solid var(--lime);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.btn:hover{background:#0a0a0a;color:var(--lime);box-shadow:0 6px 24px #c3e10045;transform:translateY(-2px)}
 .row{display:flex;flex-wrap:wrap;gap:16px}
 .mark{font-weight:700;letter-spacing:-.02em;direction:ltr;line-height:1}
 main>section[data-view]{display:none}
@@ -26,7 +26,7 @@ header .mark{width:150px;flex:none}
 nav{display:flex;flex-wrap:wrap;gap:4px 40px;text-transform:uppercase}
 nav a{text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
-#menu{display:none;margin-inline-start:auto;width:46px;height:46px;background:none;border:1px solid #f3f3f366;color:var(--ink);font-size:22px;cursor:pointer}
+#menu{display:none;border-radius:50%;margin-inline-start:auto;width:46px;height:46px;background:none;border:1px solid #f3f3f366;color:var(--ink);font-size:22px;cursor:pointer}
 @media(max-width:1000px){
  header .w{min-height:72px;flex-wrap:wrap;gap:0 8px}
  header .mark{width:118px}
@@ -70,7 +70,7 @@ nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
 .stage.opening .intro{opacity:1}
 .stage::after{transition:opacity .9s}.stage.opening::after{opacity:0}
 .stage.opening .loop,.stage.opening>.w{opacity:0}
-#still{position:absolute;top:16px;left:16px;z-index:1;width:44px;height:44px;background:#0009;color:var(--ink);border:1px solid #f3f3f366;cursor:pointer;font-size:15px;line-height:1}
+#still{border-radius:50%;position:absolute;top:16px;left:16px;z-index:1;width:44px;height:44px;background:#0009;color:var(--ink);border:1px solid #f3f3f366;cursor:pointer;font-size:15px;line-height:1}
 .stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#000d,#0009 45%,#0003),linear-gradient(#0000 70%,#0a0a0a)}
 @media(max-width:900px){.stage::after{background:linear-gradient(#0007,#000a 60%,#0a0a0a)}}
 .stage .w{min-height:720px;padding-block:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px}
@@ -125,12 +125,12 @@ form label.req>span::after{content:" *"}
 input,select,textarea{width:100%;min-height:46px;padding:9px 13px;background:var(--bg);color:var(--ink);border:1px solid #f3f3f399;border-radius:0;font:inherit;font-size:16px}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--lime);outline:1px solid var(--lime)}
-form .btn{border:0;width:100%}
+form .btn{width:100%}
 form.neon label{color:var(--lime)}
 form.neon :is(input,select,textarea){background:#010101;border-color:#c3e10099}
 .sent{border:1px dashed var(--lime);padding:22px;display:grid;gap:16px}
 .sent pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
-.sent .btn{width:auto;flex:1 1 150px;border:1px solid var(--ink)}
+.sent .btn{width:auto;flex:1 1 150px}
 .mid{width:min(780px,100% - 40px);margin-inline:auto;padding-block:76px;text-align:center}
 .mid .tag{font-weight:700;color:var(--lime);letter-spacing:.14em}
 .mid h1{font-size:clamp(38px,5.4vw,55px);margin:18px 0 40px}
@@ -186,7 +186,7 @@ form.neon :is(input,select,textarea){background:#010101;border-color:#c3e10099}
 .fit .note p{font-size:16px;color:var(--ink);margin-top:12px}
 .fit .qerr{margin-block:20px 0;min-height:24px;font-size:16px;color:#ff8f7a}
 .qnav{display:flex;gap:12px;padding:8px 0 44px}
-#quiz .qnav .btn{width:auto;min-width:130px;min-height:52px;border:1px solid var(--lime)}
+#quiz .qnav .btn{width:auto;min-width:130px;min-height:52px}
 #quiz #qnext{flex:1}
 .ghost{background:none;color:var(--ink)}
 .thanks{padding:56px 0;font-size:18px}
