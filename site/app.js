@@ -147,41 +147,50 @@ const setBtn = (b, off, what) => { b.textContent = off ? '▶' : '❚❚'; b.set
   ring.addEventListener('pointerup', drop); ring.addEventListener('pointercancel', drop);
 }
 
-// Performance video: muted clips from along the show run by themselves; a click opens the full show on YouTube at that moment.
-// Where YouTube is blocked (as in the Claude preview) the cover picture and the link stay
-{
-  const VID = '7mm_VmPmjg8', CLIP = 9000, SPOTS = [.12, .3, .48, .66, .82, .22, .4, .57, .74, .9];
-  const box = $('#player'), link = $('#play'), cut = $('#cut');
-  let yt, ready = false, asked = false, inView = false, off = calm, n = 0, next, show;
-  const at = k => Math.floor((yt.getDuration() || 0) * SPOTS[k % SPOTS.length]);
-  const jump = () => { box.classList.add('jump'); setTimeout(() => { if (ready) yt.seekTo(at(++n), true); }, 350); };
-  const sync = () => {
-    if (!ready) return;
-    if (inView && !off && !document.hidden) yt.playVideo();
-    else { yt.pauseVideo(); clearInterval(next); clearTimeout(show); next = show = 0; box.classList.remove('live', 'jump'); }
+// Performance video: muted clips from along the show. Two players take turns: while one is on screen the other already
+// runs the next clip, so nothing loads in view. Loading starts right after the opening. A click opens the show on YouTube.
+// Where YouTube is blocked (as in the Claude preview) the still picture and the button stay
+if (!calm) {
+  const VID = '7mm_VmPmjg8', SPOTS = [412, 1030, 1648, 2266, 2816, 755, 1374, 1957, 2541, 3090]; // seconds into the show
+  const box = $('#player'), pl = [], up = [false, false];
+  let front = 0, n = 1, near = false, lead = false, timer = 0;
+  const on = () => near && !document.hidden;
+  const wait = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const swap = () => {
+    const back = 1 - front;
+    if (!up[back] || pl[back].getPlayerState() !== 1) return wait(swap, 400); // not running yet: stay on this clip
+    const old = pl[front]; front = back; lead = false;
+    pl[front].getIframe().classList.add('front'); old.getIframe().classList.remove('front');
+    n = (n + 1) % SPOTS.length;
+    setTimeout(() => { old.pauseVideo(); old.seekTo(SPOTS[n], true); }, 900);
+    wait(prep, 6000);
   };
-  const state = e => {
-    if (e.data !== YT.PlayerState.PLAYING) return;
-    if (!inView || off || document.hidden) return sync();
-    cut.hidden = false;
-    setTimeout(() => box.classList.remove('jump'), 250);
-    // the cover stays on until YouTube's own title bar has faded
-    if (!show) show = setTimeout(() => box.classList.add('live'), 3200);
-    if (!next) { if (!n && yt.getCurrentTime() < 5) yt.seekTo(at(0), true); next = setInterval(jump, CLIP); }
+  const prep = () => { if (!up[1 - front]) return wait(prep, 1000); lead = true; pl[1 - front].playVideo(); wait(swap, 3500); };
+  const sync = () => {
+    if (on()) { if (up[front]) pl[front].playVideo(); return; }
+    clearTimeout(timer); timer = 0; lead = false;
+    pl.forEach((p, i) => up[i] && p.pauseVideo());
+  };
+  const state = (i, s) => {
+    if (s !== 1) return;
+    if (i === front) { pl[i].getIframe().classList.add('front'); if (!on()) pl[i].pauseVideo(); else if (!timer) wait(prep, 5500); }
+    else if (!lead && !pl[i].getIframe().classList.contains('front')) setTimeout(() => { if (i !== front && !lead) pl[i].pauseVideo(); }, 900);
   };
   const load = () => {
-    if (asked) return; asked = true;
-    window.onYouTubeIframeAPIReady = () => {
-      yt = new YT.Player('yt', { videoId: VID, playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
-        events: { onReady: () => { ready = true; yt.mute(); const f = yt.getIframe(); f.tabIndex = -1; f.title = 'קטעים מההופעה'; sync(); }, onStateChange: state, onError: () => { off = true; sync(); cut.hidden = true; } } });
-    };
+    window.onYouTubeIframeAPIReady = () => [0, 1].forEach(i => {
+      pl[i] = new YT.Player('yt' + i, { videoId: VID, playerVars: { autoplay: 1, mute: 1, start: SPOTS[i], controls: 0, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
+        events: { onReady: e => { up[i] = true; e.target.mute(); const f = e.target.getIframe(); f.tabIndex = -1; f.title = 'קטעים מההופעה'; e.target.playVideo(); }, onStateChange: e => state(i, e.data) } });
+    });
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
   };
-  setBtn(cut, off, 'הווידאו'); if (calm) cut.hidden = false;
-  seen(box, v => { inView = v; if (v && !off) load(); sync(); });
+  let asked = false;
+  const once = () => { if (!asked) { asked = true; load(); } };
+  // runs while it is up to a screen and a half away, so it is already moving on arrival
+  new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; if (near && !document.documentElement.classList.contains('opening')) once(); sync(); }, { rootMargin: '150% 0px' }).observe(box);
+  const begin = setInterval(() => { if (!document.documentElement.classList.contains('opening') && $('[data-view=home]').classList.contains('on')) { clearInterval(begin); setTimeout(once, 600); } }, 300);
   document.addEventListener('visibilitychange', sync);
-  cut.addEventListener('click', () => { off = !off; setBtn(cut, off, 'הווידאו'); if (!off) load(); sync(); });
-  link.addEventListener('click', () => { const t = ready ? Math.floor(yt.getCurrentTime()) : 0; link.href = 'https://www.youtube.com/watch?v=' + VID + (t > 5 ? '&t=' + t + 's' : ''); });
+  // a click on the picture continues from the same moment; the button below opens the show from its start
+  $('#play').addEventListener('click', e => { const t = up[front] ? Math.floor(pl[front].getCurrentTime()) : 0; if (t > 5) e.currentTarget.href = 'https://www.youtube.com/watch?v=' + VID + '&t=' + t + 's'; });
 }
 
 // Hero video

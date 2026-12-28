@@ -129,28 +129,17 @@ html:not(.opening) .stage .btn{animation-delay:1s}
 .ring img.front{border-color:#dcff5c;box-shadow:0 0 10px var(--lime),0 0 44px #b4d90080}
 .reel.drag img{transition:none}
 .ctl{display:flex;justify-content:center;gap:12px;margin-top:22px}
-.ctl button,#cut{width:48px;height:48px;border-radius:50%;background:#0a0a0ab0;color:#e6ff8a;border:2px solid #dcff5c;box-shadow:0 0 8px #b4d900a0;font-size:15px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
-.ctl button:hover,#cut:hover{background:var(--lime);color:#0a0a0a}
+.ctl button{width:48px;height:48px;border-radius:50%;background:#0a0a0ab0;color:#e6ff8a;border:2px solid #dcff5c;box-shadow:0 0 8px #b4d900a0;font-size:15px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.ctl button:hover{background:var(--lime);color:#0a0a0a}
 .new{background:radial-gradient(ellipse 90% 75% at 50% 45%,var(--deep),var(--bg));padding:72px 0}
 .new h2{font-size:clamp(24px,3vw,32px);color:var(--lime);direction:ltr;text-align:right}
 .new h3{font-size:18px;color:var(--lime);margin:12px 0 36px}
-.player{position:relative;overflow:hidden;border-radius:22px;border:2px solid #dcff5c;box-shadow:0 0 10px var(--lime),0 0 44px #7a35ff80;aspect-ratio:16/9;background:#000}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video{width:100%;color:inherit;font:inherit;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:18px;aspect-ratio:16/9;border:1px dashed var(--mute);text-decoration:none;text-align:center;padding:20px;background:linear-gradient(#0006,#0006),url(https://i.ytimg.com/vi/7mm_VmPmjg8/hqdefault.jpg) center/cover,radial-gradient(circle at 50% 40%,var(--deep),var(--bg) 70%)}
-.video i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--lime);transition:transform .2s,opacity .3s,scale .3s}
-.video:hover i{transform:scale(1.1)}
-.video i::before{content:"";border:solid transparent;border-width:16px 0 16px 26px;border-left-color:#0a0a0a;margin-left:7px}
-#cut{position:absolute;z-index:2;top:14px;left:14px}
-/* once clips run, the cover clears and only the invitation stays; .jump dims the cut between clips */
-.player .video{position:absolute;inset:0;aspect-ratio:auto;border:0;transition:background-color .35s}
-.video span{padding:9px 18px;border-radius:99px;background:#0a0a0ac0;font-weight:700}
-.live .video{background:#0000}
-.live .video i{opacity:0;scale:.6}
-.live .video span{position:absolute;bottom:16px;right:16px;border:1px solid #dcff5c;transition:background .2s,color .2s}
-.live .video:hover span{background:var(--lime);color:#0a0a0a}
-.live .video:hover i{opacity:1;scale:1}
-.live.jump .video{background:#000}
-@media(max-width:700px){.video{gap:10px!important}.video i{width:60px!important;height:60px!important;zoom:.85}.video span{font-size:14px}.live .video span{font-size:14px;bottom:10px;right:10px;padding:7px 14px}#cut{top:10px;left:10px;width:42px;height:42px}}
+.player{position:relative;overflow:hidden;border-radius:22px;border:2px solid #dcff5c;box-shadow:0 0 10px var(--lime),0 0 44px #7a35ff80;aspect-ratio:16/9;background:url(https://i.ytimg.com/vi/7mm_VmPmjg8/hqdefault.jpg) center/cover,radial-gradient(circle at 50% 40%,var(--deep),var(--bg) 70%)}
+/* two players: the next clip already runs underneath, then fades in on top */
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 0s .8s}
+.player iframe.front{z-index:1;opacity:1;transition:opacity .6s}
+#play{position:absolute;inset:0;z-index:2}
+.full{display:flex;justify-content:center;margin-top:28px}
 .story{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:72px;padding-block:88px;align-items:start}
 .story h1{font-size:clamp(44px,6.4vw,79px);margin-bottom:56px}
 .story .txt{border-inline-start:3px solid var(--lime);padding-inline-start:26px;font-size:19px;line-height:1.6;display:grid;gap:14px;max-width:38em}
