@@ -74,11 +74,9 @@ body:has([data-view=booking].on) .book{display:none}
 }
 .stage{position:relative;isolation:isolate;overflow:hidden;background:#07090b}
 .loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:opacity .9s}
-.intro{position:absolute;top:50%;left:50%;width:max(100%,680px);height:auto;transform:translate(-50%,-50%);z-index:-2;opacity:0;transition:opacity .5s;-webkit-mask:linear-gradient(#0000,#000 22% 78%,#0000);mask:linear-gradient(#0000,#000 22% 78%,#0000)}
-.stage>.w{transition:opacity .9s}
-.stage.opening .intro{opacity:1}
-.stage::after{transition:opacity .9s}.stage.opening::after{opacity:0}
-.stage.opening .loop,.stage.opening>.w{opacity:0}
+#opening{position:fixed;inset:0;z-index:100;overflow:hidden;background:#07090b;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s,visibility .9s}
+.opening #opening{opacity:1;visibility:visible;pointer-events:auto}
+.intro{position:absolute;top:50%;left:50%;width:max(100%,680px);height:auto;transform:translate(-50%,-50%);-webkit-mask:linear-gradient(#0000,#000 22% 78%,#0000);mask:linear-gradient(#0000,#000 22% 78%,#0000)}
 #still{border-radius:50%;position:absolute;top:16px;left:16px;z-index:1;width:44px;height:44px;background:#0009;color:var(--ink);border:1px solid #f3f3f366;cursor:pointer;font-size:15px;line-height:1}
 .stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#000d,#0009 45%,#0003),linear-gradient(#0000 70%,#0a0a0a)}
 @media(max-width:900px){.stage::after{background:linear-gradient(#0007,#000a 60%,#0a0a0a)}}

@@ -126,16 +126,19 @@ const stage = $('.stage'), loop = $('#loop'), intro = $('#intro'), still = $('#s
 let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mark = () => { still.textContent = stopped ? '▶' : '❚❚'; still.setAttribute('aria-label', stopped ? 'הפעלת וידאו הרקע' : 'עצירת וידאו הרקע'); };
 const run = () => { if (!stopped && !document.hidden && $('[data-view=home]').classList.contains('on')) loop.play().catch(() => {}); };
+// Opening order: logo intro, then the site. The loop starts loading only once the intro plays, so it cannot slow it down
+const root = document.documentElement, cover = $('#opening');
+const load = () => { if (!loop.src) loop.src = matchMedia('(max-width: 700px)').matches ? 'media/loop-m.mp4' : 'media/loop-d.mp4'; };
 let opened = false;
-const open = () => { if (opened) return; opened = true; stage.classList.remove('opening'); run(); setTimeout(() => intro.remove(), 1000); };
-loop.src = matchMedia('(max-width: 700px)').matches ? 'media/loop-m.mp4' : 'media/loop-d.mp4';
+const open = () => { if (opened) return; opened = true; load(); root.classList.remove('opening'); run(); setTimeout(() => cover.remove(), 1000); };
 mark();
-if (stopped || !$('[data-view=home]').classList.contains('on')) open();
+if (!root.classList.contains('opening')) open();
 else {
-  intro.addEventListener('ended', open); intro.addEventListener('error', open); stage.addEventListener('pointerdown', open);
-  intro.addEventListener('playing', () => { if (!opened) stage.classList.add('opening'); }, { once: true });
+  intro.addEventListener('ended', open); intro.addEventListener('error', open);
+  ['pointerdown', 'keydown', 'wheel'].forEach(t => addEventListener(t, open, { once: true, passive: true })); // skip
+  const slow = setTimeout(open, 5000); // the intro did not start in time
+  intro.addEventListener('playing', () => { clearTimeout(slow); load(); setTimeout(open, 5500); }, { once: true });
   intro.play().catch(open);
-  setTimeout(open, 5500);
 }
 still.addEventListener('click', () => { stopped = !stopped; mark(); stopped ? loop.pause() : run(); });
 addEventListener('hashchange', () => { open(); run(); });
