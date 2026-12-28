@@ -185,8 +185,8 @@ if (!calm) {
   };
   let asked = false;
   const once = () => { if (!asked) { asked = true; load(); } };
-  // runs while it is up to a screen and a half away, so it is already moving on arrival
-  new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; if (near && !document.documentElement.classList.contains('opening')) once(); sync(); }, { rootMargin: '150% 0px' }).observe(box);
+  // runs while it is up to three screens away, so it is already moving on arrival
+  new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; if (near && !document.documentElement.classList.contains('opening')) once(); sync(); }, { rootMargin: '300% 0px' }).observe(box);
   const begin = setInterval(() => { if (!document.documentElement.classList.contains('opening') && $('[data-view=home]').classList.contains('on')) { clearInterval(begin); setTimeout(once, 600); } }, 300);
   document.addEventListener('visibilitychange', sync);
   // a click on the picture continues from the same moment; the button below opens the show from its start
