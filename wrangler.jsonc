@@ -1,0 +1,13 @@
+{
+  // MORPH website. Publish with: npx wrangler deploy
+  "name": "morph",
+  "account_id": "a0f7c51dc136a610b2443bb7dfb12621",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./site" },
+  "routes": [
+    { "pattern": "morph-live.com", "custom_domain": true },
+    { "pattern": "www.morph-live.com", "custom_domain": true }
+  ]
+}

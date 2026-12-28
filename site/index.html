@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MORPH</title>
+<meta name="description" content="MORPH - פרויקט אלקטרוני ישראלי. הזמנת הופעות וליווי אישי.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Heebo:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="w">
+ <a class="mark" href="#home" aria-label="MORPH, לדף הבית">MORPH</a>
+ <button id="menu" aria-label="תפריט" aria-expanded="false" aria-controls="nav">☰</button>
+ <nav id="nav">
+  <a href="#home">בית</a><a href="#about">הסיפור</a><a href="#booking" dir="ltr">Book me</a><a href="#school">ליווי אישי</a><a href="#questionnaire" dir="ltr">Suitability Questionnaire</a>
+ </nav>
+</div></header>
+
+<main>
+
+<section data-view="home">
+<div class="stage">
+ <!-- Background: the logo intro plays once, then the show loop runs without end -->
+ <video class="loop" id="loop" muted loop playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true" tabindex="-1"></video>
+ <video class="intro" id="intro" muted playsinline preload="auto" src="media/intro.mp4" aria-hidden="true" tabindex="-1"></video>
+ <div class="w">
+  <p class="tag">אלקטרוני ישראלי — סאונד עולמי</p>
+  <div class="mark" aria-hidden="true">MORPH</div>
+  <h1>מוזיקה שאפשר להרגיש, לא רק לשמוע.</h1>
+  <p>MORPH הוא פרויקט אלקטרוני ישראלי המשלב מוזיקה, סיפור ורגש לכדי חוויה אחת.<br>כל הופעה היא מסע שנבנה כדי לחבר בין אנשים דרך מוזיקה, אנרגיה ואמת.</p>
+  <div class="row"><a class="btn" href="https://hypeddit.com/morph/alllinks">לשמוע אותי</a><a class="btn" href="#booking">BOOK ME</a><a class="btn" href="#school">ליווי אישי</a></div>
+ </div>
+ <button id="still" aria-label="עצירת וידאו הרקע">❚❚</button>
+</div>
+<div class="facts"><div class="w"><div>24 שנים <span>על הבמה</span></div><div>אחד-על-אחד <span>ליווי אישי</span></div><div>אולפן פרטי <span>בהרצליה</span></div></div></div>
+<div class="w cards">
+ <article><b>01</b><h2>Book Morph</h2><p>פסטיבל, מועדון, אירוע פרטי. סט חי שנשמע כמו אף אחד אחר, בנוי סביב הלילה שלכם.</p><a class="btn" href="#booking">קבלת הצעה</a></article>
+ <article><b>02</b><h2>ליווי אישי</h2><p>לימודי הפקה ודיג׳יי. אחד-על-אחד עם מישהו שמנגן על במות ולא סתם מציף בתיאוריה</p><a class="btn" href="#school">לפרטי הליווי</a></article>
+</div>
+<div class="new"><div class="w">
+ <h2>Morph - Live @ Feel the Music festival 2025</h2><h3>חדש</h3>
+ <div class="player" id="player"><button class="video" id="play" aria-label="הפעלת הווידאו"><i></i><span id="playnote">לחצו לצפייה בהופעה</span></button></div>
+ <div class="chips"><a href="https://open.spotify.com/artist/4UGLuqQmRd7cDsLvtPB9ln">Spotify</a><a href="https://www.youtube.com/@MORPH_OFFICIAL">YouTube</a><a href="https://www.instagram.com/morph_live/">Instagram</a><a href="https://soundcloud.com/morphlive">SoundCloud</a></div>
+</div></div>
+</section>
+
+<section data-view="about">
+<div class="w story">
+ <div>
+  <h1 class="lime">הסיפור של MORPH</h1>
+  <div class="txt">
+   <p>יש מוזיקה שנועדה לבדר.<br>ויש מוזיקה שנועדה לגרום לך להרגיש.</p>
+   <p>MORPH נולד מתוך האמונה שמוזיקה היא הרבה יותר מצלילים. היא יכולה להפוך זיכרון לרגש, כאוס למשמעות, ורגעים שאי אפשר להסביר לחוויה שאפשר להרגיש.</p>
+   <p>השם MORPH מגיע מהמושג Metamorphosis - שינוי צורה.<br>אבל עבורי, שינוי הוא לא רק שינוי חיצוני. הוא היכולת להתפתח, להיבנות מחדש, וליצור משהו חדש מתוך מה שכבר קיים.<br>זו הסיבה שהפרויקט הזה קיים.</p>
+   <p>כל טראק, כל הופעה וכל יצירה הם חלק מאותו מסע.<br>מסע שמחבר בין מוזיקה אלקטרונית, סיפור, תרבויות, רגש ודמיון לעולם אחד.</p>
+   <p>במהלך יותר משני עשורים מאחורי העמדות ובאולפן, למדתי שמוזיקה היא אחת השפות היחידות שמצליחות לעקוף את ההיגיון ולדבר ישירות אל הלב.</p>
+   <p>לפעמים היא אומרת את מה שמילים פשוט לא מצליחות.<br>לכן ההופעות של MORPH לא נבנות כרשימת טראקים.<br>הן נבנות כמסע.<br>עם רגעים של עוצמה, שקט, מתח, שחרור, אור וחושך. כמו החיים עצמם.</p>
+   <p>מעבר למוזיקה, MORPH הוא גם קהילה. מקום שבו יצירה, למידה והתפתחות נפגשות. דרך ההופעות, התוכן וההדרכה, המטרה תמיד נשארת אותה מטרה: לעודד אנשים ליצור, להעז, ולהאמין שאפשר להמשיך להתפתח, כאמנים וכבני אדם.</p>
+   <p>בסופו של דבר, MORPH הוא לא רק שם במה.<br>זו תזכורת.<br>שלא משנה מאיפה התחלנו, תמיד יש לנו את היכולת להשתנות, לצמוח ולהפוך לגרסה טובה יותר של עצמנו.</p>
+   <p>ברוכים הבאים לעולם של MORPH.</p>
+  </div>
+  <div class="row"><a class="btn" href="#booking">BOOK ME</a><a class="btn" href="#school">ליווי אישי</a></div>
+ </div>
+ <!-- IMAGE SLOT portrait: put <img src="img/portrait.jpg" alt="MORPH"> inside and delete <small> -->
+ <div class="slot"><small>מקום לתמונת הפורטרט</small></div>
+</div>
+</section>
+
+<section data-view="booking">
+<div class="narrow">
+ <h1 dir="ltr">Book <span style="color:#fbffe2">Morph</span></h1>
+ <p class="sub">אתם מביאים את הקהל.<br>Morph מביא את הסט.<br>אתם רק אומרים מתי ואיפה.</p>
+ <form class="neon" data-title="בקשת הזמנה"><h2>בקשת הזמנה</h2>
+  <label class="req"><span>שם מלא</span><input id="b-name" autocomplete="name" required></label>
+  <label class="req"><span>אימייל</span><input id="b-mail" type="email" autocomplete="email" dir="ltr" required></label>
+  <label><span>ספרו לי על האירוע</span><textarea id="b-about"></textarea></label>
+  <label class="req"><span>טלפון</span><input id="b-tel" type="tel" autocomplete="tel" dir="ltr" required></label>
+  <label class="req"><span>סוג האירוע</span><select id="b-type" required><option value="">בחרו סוג אירוע</option><option>מועדון</option><option>פסטיבל</option><option>אירוע פרטי</option><option>אירוע חברה</option><option>אירוע אחר</option></select></label>
+  <label class="req"><span>תאריך האירוע</span><input id="b-date" type="date" required></label>
+  <label class="req"><span>מיקום האירוע</span><input id="b-place" required></label>
+  <button class="btn">שליחת בקשה</button>
+ </form>
+</div>
+</section>
+
+<section data-view="school">
+<div class="mid">
+ <p class="tag">ליווי מורפי</p>
+ <h1>ללמוד לנגן את הסאונד</h1>
+ <p class="lead">לא קורס תיאוריה. אחד-על-אחד עם DJ שבאמת מנגן על במות.</p>
+ <blockquote>ידע יש ביוטיוב. מנטור אין. לימודי DJ והפקה אחד-על-אחד באולפן פרטי בהרצליה, עם מישהו שלא רק מלמד מוזיקה, אלא חי אותה.</blockquote>
+ <h2>למי זה מתאים</h2>
+ <ul class="sq"><li><span>DJs בתחילת הדרך: מיקסינג, ביטמאצ'ינג, Rekordbox, קריאת קהל וביטחון מאחורי העמדה</span></li><li><span>מפיקים שנתקעו: לופים אינסופיים, גרוב שלא זז, דרופ שלא עובד</span></li><li><span>יוצרים שרוצים זהות: לא רק טכניקה, אלא טעם, אופי ומותג אישי</span></li></ul>
+ <h2>קורס DJ</h2>
+ <ul class="sq"><li><span>Rekordbox, ביטמאצ'ינג ומיקסינג</span></li><li><span>בניית סט נכון, קריאת קהל</span></li><li><span>עבודה על ציוד Pioneer, הכנה לעמדה ולהופעות</span></li></ul>
+ <h2>קורס הפקה ABLETON</h2>
+ <ul class="sq"><li><span>הכנה מתקדמת לחיים כמוסיקאי עצמאי,</span></li><li><span>מציאת סטייל אישי אמיתי.</span></li><li><span>לימודי ABLETON LIVE אחד-על-אחד<br>לא רק תיאוריה, אלא תהליך יצירה אמיתי.</span></li></ul>
+ <h3 style="margin-top:64px">צריך ניסיון?</h3><p>לא. אפשר מאפס, ואפשר עם ניסיון ולבנות מסלול מתקדם.</p>
+ <h3>אונליין או פרונטלי?</h3><p>פרונטלי באולפן בהרצליה, ובמקרים מסוימים אונליין.</p>
+ <h3>צריך ציוד?</h3><p>מחשב נייד.<br>אח״כ נבין מה כדאי לקנות רק כשבאמת צריך.</p>
+ <p style="margin-top:52px"><button class="btn" id="apply" style="font-weight:700">להגיש מועמדות</button></p>
+</div>
+<div class="narrow" style="padding-top:0" id="apply-form">
+ <form data-title="מועמדות לליווי אישי">
+  <label class="req"><span>שם מלא</span><input id="s-name" autocomplete="name" required></label>
+  <label class="req"><span>טלפון</span><input id="s-tel" type="tel" autocomplete="tel" dir="ltr" required></label>
+  <label class="req"><span>אימייל</span><input id="s-mail" type="email" autocomplete="email" dir="ltr" required></label>
+  <label class="req"><span>באיזה מסלול אתם?</span><select id="s-track" required><option value="">בחרו מסלול</option><option>DJ</option><option>הפקה</option><option>גם DJ וגם הפקה</option></select></label>
+  <label class="req"><span>כמה זמן אתם יוצרים או מתקלטים?</span><input id="s-exp" required></label>
+  <label class="req"><span>איפה בדיוק אתם תקועים עכשיו?</span><textarea id="s-stuck" required></textarea></label>
+  <label class="req"><span>מה הייתם רוצים להשיג מהליווי?</span><textarea id="s-goal" required></textarea></label>
+  <button class="btn">שליחת מועמדות</button>
+ </form>
+</div>
+</section>
+
+<section data-view="questionnaire">
+<div class="w mentor">
+ <div><h1>ליווי אישי 1-על-1 עם Morph</h1>
+ <p>התהליך מתחיל כאן. השאלון שלפניך נועד לבדוק את מידת ההתאמה לליווי האישי שלי - Morph Mentoring. אני מחפש יוצרים ומפיקים שמוכנים לקחת את הסאונד שלהם לקצה, בלי פשרות ובלי פילטרים.</p>
+ <p>לאחר הגשת השאלון, אעבור על הפרטים שלך באופן אישי. במידה ואמצא שיש בינינו חיבור אמנותי ומקצועי, אצור איתך קשר לתיאום שיחת היכרות וצלילה לעומק המטרות שלך.</p></div>
+ <!-- IMAGE SLOT studio: put <img src="img/studio.jpg" alt="האולפן"> inside and delete <small> -->
+ <div class="slot"><small>מקום לתמונת האולפן</small></div>
+</div>
+<div class="w fit">
+ <h2>שאלון התאמה לליווי אישי Morph</h2>
+ <p>תהליך הליווי האישי שלי נועד למי שרוצה לקחת את ההפקה והסאונד שלו לקצה. השאלון הזה יעזור לי להבין איפה אתם נמצאים כרגע ואיך אני יכול לעזור לכם להגיע ליעדים שלכם. לאחר שתגישו את הבקשה, אני אעבור עליה ואחזור אליכם עם תשובה לגבי התאמה והמשך התהליך.</p>
+ <form id="quiz" novalidate>
+  <div class="qhead"><h3 dir="ltr">MØRPH SCHOOL</h3><p>אם הגעת לכאן, כנראה שאתה רוצה לקחת את המוזיקה שלך יותר ברצינות. הליווי מוגבל למספר מצומצם של מפיקים ו-DJs בכל חודש כדי לתת פוקוס מלא לכל אחד. אני עובד 1:1 בתהליך אישי שמותאם לרמה, למטרות ולקצב שלך...</p></div>
+  <div class="qbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="qstep" id="qstep" aria-live="polite">שלב 1 מתוך 5</p>
+  <div id="qbody"></div>
+  <p class="qerr" id="qerr" role="alert"></p>
+  <div class="qnav"><button type="button" class="btn ghost" id="qback" hidden>חזרה</button><button class="btn" id="qnext">הבא</button></div>
+ </form>
+</div>
+</section>
+
+</main>
+
+<footer><div class="w">
+ <div class="cols">
+  <div><div class="mark" style="text-align:right">MORPH</div><p>פסיטראנס חי, בלי פילטרים.</p></div>
+  <div><h2>התקשרות</h2><p><a href="tel:+972546608629" dir="ltr">+972 546 608 629</a></p><p><a href="mailto:booking@morph-live.com">booking@morph-live.com</a></p><p>הרצליה</p></div>
+  <div><h2>קבוצות וואצאפ</h2><p><a href="https://chat.whatsapp.com/J2OUB4BzkhB0dLsY7VFkuE?mode=gi_t">רוקדים איתי</a></p><p><a href="https://chat.whatsapp.com/KXYWI3IwcoM8ouZw8Sm7C3?s=cl&amp;p=i&amp;ilr=1">לומדים איתי</a></p></div>
+  <div><h2>לראות אותי</h2><div class="soc"><a href="https://www.tiktok.com/@morph_music" aria-label="TikTok"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tiktok.svg);background:#fff"></i></a>
+<a href="https://www.instagram.com/morph_live/" aria-label="Instagram"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instagram.svg);background:#ff3d8b"></i></a>
+<a href="https://www.youtube.com/@MORPH_OFFICIAL" aria-label="YouTube"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/youtube.svg);background:#ff0000"></i></a>
+<a href="https://www.facebook.com/highguy87/" aria-label="Facebook"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/facebook.svg);background:#1877f2"></i></a></div><h2>לשמוע אותי</h2><div class="soc"><a href="https://music.apple.com/us/artist/morph/187403197" aria-label="Apple Music"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/applemusic.svg);background:#fa5a6e"></i></a>
+<a href="https://soundcloud.com/morphlive" aria-label="SoundCloud"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/soundcloud.svg);background:#ff4c0e"></i></a>
+<a href="https://open.spotify.com/artist/4UGLuqQmRd7cDsLvtPB9ln" aria-label="Spotify"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/spotify.svg);background:#1ed760"></i></a>
+<a href="https://www.youtube.com/@MORPH_OFFICIAL" aria-label="YouTube"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/youtube.svg);background:#ff0000"></i></a></div></div>
+ </div>
+ <p class="end">© 2026 Morph. כל הזכויות שמורות.</p>
+</div></footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
