@@ -66,7 +66,7 @@ nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
 /* already on the booking page */
 body:has([data-view=booking].on) .book{display:none}
 @keyframes bob{50%{transform:translateY(-7px)}}
-.fold li i,.soc i{flex:none;width:22px;height:22px;background:var(--c);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.fold li i{flex:none;width:22px;height:22px;background:var(--c);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .fold li a:hover,.fold li a:focus-visible{background:var(--c);border-color:var(--c);color:#0a0a0a;translate:0 -3px}
 .fold .dm i,.fold li a:hover i,.fold li a:focus-visible i{background:#0a0a0a}
 .fold li a:hover small,.fold li a:focus-visible small{color:#0a0a0a}
@@ -211,13 +211,8 @@ form.neon :is(input,select,textarea){background:#010101;border-color:#c3e10099}
 .fit .thanks p{margin:18px 0 0;font-size:18px}
 .fit .sent{max-width:800px;margin:20px auto 0;text-align:start}
 @media(max-width:800px){.mentor{grid-template-columns:minmax(0,1fr);padding-block:52px}}
-footer{border-top:1px solid #222;padding:64px 0 104px}
-footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:40px}
-footer h2{font-size:16px;color:var(--lime);margin:0 0 14px}
-footer .mark{width:150px;margin-bottom:16px}
-.face{display:block;width:84px;height:auto;margin:20px 0 16px}
+footer{border-top:1px solid #222;padding:56px 0 104px;text-align:center}
+footer .mark{width:170px;margin:0 auto 16px}
+.face{display:block;width:84px;height:auto;margin:20px auto 16px}
 footer p{margin-bottom:10px}
-.soc{display:flex;gap:8px;margin-bottom:22px}
-.soc a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #333}
-.soc a:hover{border-color:var(--lime)}
 .end{border-top:1px solid #c3e10066;margin-top:36px;padding-top:20px;font-size:14px}
