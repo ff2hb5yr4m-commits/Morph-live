@@ -1,6 +1,6 @@
 {
   // MORPH website. Publish with: npx wrangler deploy
-  "name": "morph",
+  "name": "morph-live",
   "account_id": "a0f7c51dc136a610b2443bb7dfb12621",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,

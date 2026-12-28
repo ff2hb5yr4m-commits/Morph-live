@@ -8,6 +8,6 @@ The site at https://morph-live.com. Plain HTML, CSS and JavaScript, with no buil
 - `site/questions.js`: the questionnaire. Its questions and ids must match the Google Form that receives the answers
 - `site/media/`: hero videos (`intro.mp4` plays once, then `loop-d.mp4` on computers or `loop-m.mp4` on phones)
 - `site/_headers`: keeps the site out of search engines for now. Remove the `X-Robots-Tag` line at launch
-- `wrangler.jsonc`: Cloudflare settings (project `morph`)
+- `wrangler.jsonc`: Cloudflare settings (project `morph-live`)
 
-Publish by hand with Node.js 22 or newer: `npx wrangler deploy`
+Every push to `main` is published by Cloudflare automatically. To publish by hand (Node.js 22 or newer): `npx wrangler deploy`
