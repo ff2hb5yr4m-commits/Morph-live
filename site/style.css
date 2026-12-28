@@ -34,11 +34,10 @@ nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
  nav{display:none;width:100%;flex-direction:column;padding-bottom:14px}
  nav.open{display:flex}
 }
-/* floating menus: two buttons in the corner whose strips unfold upward like paper */
-.folds{position:fixed;z-index:6;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:12px;direction:ltr}
-.fold{position:relative;perspective:900px;animation:bob 4s ease-in-out infinite}
-.fold:nth-child(2){animation-delay:-2s}
-.fold:hover,.fold:focus-within,.fold:has(.on){animation-play-state:paused}
+/* floating menus: a column in the corner; an open one grows upward and lifts whatever is above it */
+.folds{position:fixed;z-index:6;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;direction:ltr;pointer-events:none;animation:bob 4s ease-in-out infinite}
+.fold{display:flex;flex-direction:column-reverse;align-items:flex-start}
+.folds:hover,.folds:focus-within,.folds:has(.on){animation-play-state:paused}
 .book{position:fixed;z-index:6;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;height:56px;padding:0 28px;border-radius:28px;background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;font-size:18px;font-weight:700;letter-spacing:.03em;text-decoration:none;box-shadow:0 6px 22px #000c,0 0 26px #c3e10040;transition:background .2s,color .2s,border-color .2s;animation:bob 4s ease-in-out -1s infinite}
 .book:hover{background:#0a0a0a;color:var(--lime);border-color:var(--lime);animation-play-state:paused}
 /* wide screens: a standing tab in the empty right margin, so it never covers the content */
@@ -48,26 +47,24 @@ nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
 /* already on the booking page */
 body:has([data-view=booking].on) .book{display:none}
 @keyframes bob{50%{transform:translateY(-7px)}}
-.fold button{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 22px;border-radius:28px;white-space:nowrap;background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 22px #000c,0 0 26px #c3e10040;transition:background .2s,color .2s,border-color .2s}
+.fold button{pointer-events:auto;min-width:172px;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 22px;border-radius:28px;white-space:nowrap;background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 22px #000c,0 0 26px #c3e10040;transition:background .2s,color .2s,border-color .2s}
 .fold svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
 .fold button:hover,.fold button[aria-expanded=true]{background:#0a0a0a;color:var(--lime);border-color:var(--lime)}
 .fold button[aria-expanded=true] svg{transform:rotate(-14deg) scale(1.12)}
-.fold ul{position:absolute;bottom:calc(100% + 10px);left:0;width:204px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column-reverse;visibility:hidden;transition:visibility 0s .5s;transform-style:preserve-3d}
-.fold li{height:57px;margin-top:-1px;transform-origin:bottom;transform:rotateX(92deg);opacity:0;transition:transform .2s ease-in calc((3 - var(--n))*.07s),opacity .1s calc((3 - var(--n))*.07s + .1s)}
-.fold li:nth-child(even){transform:rotateX(-92deg)}
-.fold li a{display:flex;align-items:center;gap:13px;height:100%;padding:0 18px;background:linear-gradient(#171717,#262626);border:1px solid #444;border-bottom:0;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
-.fold li:nth-child(even) a{background:linear-gradient(#202020,#141414)}
-.fold li:first-child a{border-bottom:1px solid #444;border-radius:0 0 12px 12px}
-.fold li:last-child a{border-radius:12px 12px 0 0}
+.fold ul{--e:cubic-bezier(.45,.05,.2,1);display:flex;flex-direction:column-reverse;margin:0;padding:0;list-style:none;visibility:hidden;transition:visibility 0s .5s}
+/* each row opens its own height, so the column glides instead of jumping */
+.fold li{height:0;opacity:0;transform:translateY(22px) scale(.8);transform-origin:0 100%;transition:height .45s var(--e),transform .3s ease-in calc((3 - var(--n))*.03s),opacity .2s calc((3 - var(--n))*.03s)}
+.fold li a{display:flex;align-items:center;gap:12px;width:172px;height:46px;padding:0 18px;white-space:nowrap;border-radius:23px;background:#161616;border:1px solid #4a4a4a;box-shadow:0 4px 16px #000a;font-weight:700;text-decoration:none;transition:background .2s,color .2s,border-color .2s,translate .3s var(--e)}
 .fold li i,.soc i{flex:none;width:22px;height:22px;background:var(--c);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.fold li a:hover,.fold li a:focus-visible{background:var(--c);color:#0a0a0a;outline-offset:-4px}
+.fold li a:hover,.fold li a:focus-visible{background:var(--c);border-color:var(--c);color:#0a0a0a;translate:6px 0}
 .fold li a:hover i,.fold li a:focus-visible i{background:#0a0a0a}
 .fold .on{visibility:visible;transition-delay:0s}
-.fold .on li{transform:none!important;opacity:1;transition:transform .42s cubic-bezier(.3,1.5,.5,1) calc(var(--n)*.09s),opacity .1s calc(var(--n)*.09s)}
+.fold .on li{height:54px;opacity:1;transform:none;transition:height .55s var(--e),transform .6s cubic-bezier(.3,1.45,.5,1) calc(var(--n)*.08s + .1s),opacity .3s calc(var(--n)*.08s + .1s)}
+.fold .on a{pointer-events:auto}
 @media(max-width:700px){
  .book{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));padding:0 24px;font-size:17px}
  .folds{left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
- .fold button{width:56px;padding:0;border-radius:50%}
+ .fold button{width:56px;min-width:0;padding:0;border-radius:50%}
  .fold button span{display:none}
  /* out of the way while someone types in a form */
  body:has(:is(textarea,select,input:not([type=radio],[type=checkbox])):focus) :is(.folds,.book){visibility:hidden}
