@@ -16,6 +16,17 @@ function show() {
 addEventListener('hashchange', show);
 show();
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')));
+// Fold-out link menus: one open at a time; Escape, a click outside or a choice closes them
+const folds = $$('.fold').map(f => ({ btn: f.querySelector('button'), list: f.querySelector('ul'), box: f }));
+const setFold = (f, on) => { f.list.classList.toggle('on', on); f.btn.setAttribute('aria-expanded', on); };
+const closeFolds = except => folds.forEach(f => f !== except && setFold(f, false));
+folds.forEach(f => {
+  f.btn.addEventListener('click', () => { closeFolds(f); closeMenu(); setFold(f, !f.list.classList.contains('on')); });
+  f.list.addEventListener('click', e => e.target.closest('a') && setFold(f, false));
+  f.box.addEventListener('focusout', e => e.relatedTarget && !f.box.contains(e.relatedTarget) && setFold(f, false));
+});
+document.addEventListener('click', e => e.target.closest('.fold') || closeFolds());
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const f = folds.find(x => x.list.classList.contains('on')); if (f) { setFold(f, false); f.btn.focus(); } });
 $('#apply').addEventListener('click', () => $('#apply-form').scrollIntoView({ block: 'start' }));
 
 // Forms: there is no server yet, so a form prepares a message the visitor sends
