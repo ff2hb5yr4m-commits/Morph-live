@@ -24,13 +24,21 @@ header{position:sticky;top:0;z-index:5;background:#0a0a0af0;border-bottom:1px so
 header .w{display:flex;align-items:center;gap:36px;min-height:96px}
 .mark img{display:block;width:100%;height:auto}
 header .mark{width:150px;flex:none}
-nav{display:flex;flex-wrap:wrap;gap:4px 40px;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.4vw,40px);text-transform:uppercase}
 nav a{text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
-#menu{display:none;border-radius:50%;margin-inline-start:auto;width:46px;height:46px;background:none;border:1px solid #f3f3f366;color:var(--ink);font-size:22px;cursor:pointer}
+#menu{display:none;border-radius:50%;width:46px;height:46px;background:none;border:1px solid #f3f3f366;color:var(--ink);font-size:22px;cursor:pointer}
+/* language switch */
+#lang{display:flex;order:1;flex:none;margin-inline-start:auto;direction:ltr;padding:3px;border-radius:99px;border:1px solid #dcff5c99;box-shadow:0 0 8px #b4d90055}
+#lang button{min-width:40px;height:36px;padding:0 6px;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+#lang button:hover{color:#e6ff8a}
+#lang [aria-pressed=true],#lang [aria-pressed=true]:hover{background:var(--lime);color:#0a0a0a}
+.tr body>:not(#opening){visibility:hidden}
 @media(max-width:1000px){
+ #menu,nav{order:2}
+ #lang button{min-width:34px;padding:0 3px;font-size:13px}
  header .w{min-height:72px;flex-wrap:wrap;gap:0 8px}
- header .mark{width:118px}
+ header .mark{width:clamp(92px,30vw,118px)}
  #menu{display:block}
  nav{display:none;width:100%;flex-direction:column;padding-bottom:14px}
  nav.open{display:flex}
@@ -236,3 +244,19 @@ footer .mark{width:170px;margin:0 auto 16px}
 .face{display:block;width:84px;height:auto;margin:20px auto 16px}
 footer p{margin-bottom:10px}
 .end{border-top:1px solid #b4d90066;margin-top:36px;padding-top:20px;font-size:14px}
+
+/* left-to-right languages: mirror what is placed by side */
+[dir=ltr] .stage::after{background:linear-gradient(90deg,#000d,#0009 45%,#0003),linear-gradient(#0000 70%,#0a0a0a)}
+@media(max-width:900px){[dir=ltr] .stage::after{background:linear-gradient(#0007,#000a 60%,#0a0a0a)}}
+[dir=ltr] #still{left:auto;right:16px}
+[dir=ltr] .fold ul{direction:ltr}
+.sig{text-align:right}
+[dir=ltr] :is(.new h2,.qhead h3,.sig){text-align:left}
+@media(max-width:350px){.fold .g a{font-size:14px;gap:7px}.fold .g small{font-size:11px}}
+.btn{text-align:center}
+@media(min-width:1001px) and (max-width:1200px){header .w{gap:22px}nav{column-gap:16px;font-size:16px}}
+/* wide screens: the links button leaves the side where lines begin */
+@media(min-width:1270px){
+ [dir=ltr] .folds{left:auto;right:calc(20px + env(safe-area-inset-right))}
+ [dir=ltr] .fold ul{left:auto;right:0;transform-origin:calc(100% - 33px) calc(100% + 45px)}
+}

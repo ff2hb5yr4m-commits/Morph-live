@@ -1,5 +1,6 @@
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const { t, tr, put, label } = I18N; // texts are written in Hebrew here; I18N shows them in the chosen language
 const PHONE = '972546608629', MAIL = 'booking@morph-live.com';
 
 // Views: each page is a section, chosen by the address hash
@@ -35,13 +36,14 @@ function sendBox(after, title, text, head) {
   const box = document.createElement('div');
   box.className = 'sent'; box.tabIndex = -1;
   box.innerHTML = '<strong></strong><pre></pre><div class="row"><a class="btn wa">שליחה בוואטסאפ</a><a class="btn ml">שליחה במייל</a><button type="button" class="btn cp">העתקה</button></div>';
-  box.querySelector('strong').textContent = head;
+  tr(box);
+  put(box.querySelector('strong'), head);
   box.querySelector('pre').textContent = text;
   box.querySelector('.wa').href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
   box.querySelector('.ml').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
   box.querySelector('.cp').addEventListener('click', async ev => {
-    try { await navigator.clipboard.writeText(text); ev.target.textContent = 'הועתק'; }
-    catch { ev.target.textContent = 'סמנו והעתיקו ידנית'; }
+    try { await navigator.clipboard.writeText(text); put(ev.target, 'הועתק'); }
+    catch { put(ev.target, 'סמנו והעתיקו ידנית'); }
   });
   after.after(box); box.focus(); box.scrollIntoView({ block: 'center' });
 }
@@ -57,6 +59,7 @@ const field = q => q.o
   ? `<fieldset class="q" data-q="${q.id}"><legend>${q.t}${star(q)}</legend><div class="opts ${q.cls}">${q.o.map((o, i) => `<label><input type="${q.kind}" id="q${q.id}-${i}" name="q${q.id}" value="${o}">${o}</label>`).join('')}</div>${q.ends ? `<div class="ends"><span>1 · ${q.ends[0]}</span><span>5 · ${q.ends[1]}</span></div>` : ''}</fieldset>`
   : `<div class="q" data-q="${q.id}"><label for="q${q.id}">${q.t}${star(q)}${q.hint ? `<small>${q.hint}</small>` : ''}</label>${q.kind === 'long' ? `<textarea id="q${q.id}" name="q${q.id}"></textarea>` : `<input id="q${q.id}" name="q${q.id}" type="${q.type}"${q.ltr ? ' dir="ltr"' : ''}>`}</div>`;
 $('#qbody').innerHTML = STEPS.map((s, i) => `<div class="step" ${i ? 'hidden' : ''}>${s.t ? `<h4 tabindex="-1">${s.t}</h4>` : ''}${s.note ? `<div class="note"><h5>${s.note[0]}</h5><p>${s.note[1]}</p><p>${s.note[2]}</p></div>` : ''}${s.q.map(field).join('')}</div>`).join('');
+tr(quiz); // the values stay in Hebrew: the Google Form accepts only its own options
 const stepEls = $$('#qbody .step');
 const answers = q => new FormData(quiz).getAll('q' + q.id).map(v => v.trim()).filter(Boolean);
 const track = () => TRACKS.indexOf(answers(STEPS[0].q[0])[0]);
@@ -67,9 +70,9 @@ function go(n, move) {
   const cur = path()[at];
   stepEls.forEach((e, i) => e.hidden = i !== cur);
   $$('.qbar i').forEach((e, i) => e.classList.toggle('done', i <= at));
-  $('#qstep').textContent = `שלב ${at + 1} מתוך 5`;
+  put($('#qstep'), `שלב ${at + 1} מתוך 5`);
   $('#qback').hidden = !at;
-  $('#qnext').textContent = at === 4 ? 'שליחת השאלון' : 'הבא';
+  put($('#qnext'), at === 4 ? 'שליחת השאלון' : 'הבא');
   $('#qerr').textContent = '';
   if (move) { $('.qbar').scrollIntoView({ block: 'start' }); stepEls[cur].querySelector('h4')?.focus({ preventScroll: true }); }
 }
@@ -80,7 +83,7 @@ quiz.addEventListener('submit', async e => {
   e.preventDefault();
   const bad = STEPS[path()[at]].q.find(q => !q.opt && !answers(q).length || q.type === 'email' && !$('#q' + q.id).checkValidity());
   if (bad) {
-    $('#qerr').textContent = bad.type === 'email' && answers(bad).length ? 'כתובת המייל לא נראית תקינה.' : 'חסרה תשובה: ' + bad.t;
+    put($('#qerr'), bad.type === 'email' && answers(bad).length ? 'כתובת המייל לא נראית תקינה.' : 'חסרה תשובה: ' + bad.t);
     const el = quiz.querySelector(`[data-q="${bad.id}"]`);
     el.scrollIntoView({ block: 'center' }); el.querySelector('input,textarea').focus({ preventScroll: true });
     return;
@@ -89,24 +92,25 @@ quiz.addEventListener('submit', async e => {
   const used = path().flatMap(i => STEPS[i].q), body = new URLSearchParams();
   used.forEach(q => answers(q).forEach(v => body.append('entry.' + q.id, v)));
   body.append('fvv', '1'); body.append('pageHistory', '0,' + (1 + track()) + ',4');
-  const next = $('#qnext'); next.disabled = true; next.textContent = 'שולח...';
+  const next = $('#qnext'); next.disabled = true; put(next, 'שולח...');
   try {
     // Google does not let a site read its reply, so this only fails when the request could not leave the browser
     await fetch(FORM, { method: 'POST', mode: 'no-cors', body });
     quiz.reset();
     quiz.querySelectorAll(':scope>:not(.qhead)').forEach(x => x.remove());
-    quiz.insertAdjacentHTML('beforeend', `<div class="thanks" tabindex="-1"><h3 class="lime" style="font-size:36px">תודה 🙏</h3><p>עברתי איתך עכשיו את הצעד הראשון. אעבור על התשובות כדי להבין איפה אתה נמצא, מה אתה מחפש והאם התהליך מתאים. אם אראה שיש התאמה, נמשיך משם לשיחה קצרה.</p><p dir="ltr" style="text-align:right">MØRPH</p><p style="color:var(--mute);font-size:15px">לא חזרתי אליך תוך 24 שעות? <a href="https://wa.me/${PHONE}">כתבו לי בוואטסאפ</a></p></div>`);
+    quiz.insertAdjacentHTML('beforeend', `<div class="thanks" tabindex="-1"><h3 class="lime" style="font-size:36px">תודה 🙏</h3><p>עברתי איתך עכשיו את הצעד הראשון. אעבור על התשובות כדי להבין איפה אתה נמצא, מה אתה מחפש והאם התהליך מתאים. אם אראה שיש התאמה, נמשיך משם לשיחה קצרה.</p><p class="sig" dir="ltr">MØRPH</p><p style="color:var(--mute);font-size:15px">לא חזרתי אליך תוך 24 שעות? <a href="https://wa.me/${PHONE}">כתבו לי בוואטסאפ</a></p></div>`);
+    tr(quiz);
     quiz.querySelector('.thanks').focus({ preventScroll: true }); quiz.scrollIntoView({ block: 'start' });
   } catch {
-    next.disabled = false; next.textContent = 'שליחת השאלון';
-    const title = 'MØRPH SCHOOL | בדיקת התאמה לליווי אישי';
-    sendBox(quiz, title, title + '\n\n' + used.filter(q => answers(q).length).map(q => q.t + '\n' + answers(q).join(', ')).join('\n\n'), 'השליחה לא יצאה מכאן. התשובות שמורות, אפשר לשלוח אותן כך:');
+    next.disabled = false; put(next, 'שליחת השאלון');
+    const title = t('MØRPH SCHOOL | בדיקת התאמה לליווי אישי');
+    sendBox(quiz, title, title + '\n\n' + used.filter(q => answers(q).length).map(q => t(q.t) + '\n' + answers(q).map(t).join(', ')).join('\n\n'), 'השליחה לא יצאה מכאן. התשובות שמורות, אפשר לשלוח אותן כך:');
   }
 });
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen = (el, fn) => new IntersectionObserver(es => fn(es[es.length - 1].isIntersecting), { threshold: .3 }).observe(el);
-const setBtn = (b, off, what) => { b.textContent = off ? '▶' : '❚❚'; b.setAttribute('aria-label', (off ? 'הפעלת ' : 'עצירת ') + what); };
+const setBtn = (b, off, what) => { b.textContent = off ? '▶' : '❚❚'; label(b, (off ? 'הפעלת ' : 'עצירת ') + what); };
 
 // Photo carousel: turns by itself, and by drag, arrows, keys or a click on a side photo
 {
@@ -179,7 +183,7 @@ if (!calm) {
   const load = () => {
     window.onYouTubeIframeAPIReady = () => [0, 1].forEach(i => {
       pl[i] = new YT.Player('yt' + i, { videoId: VID, playerVars: { autoplay: 1, mute: 1, start: SPOTS[i], controls: 0, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
-        events: { onReady: e => { up[i] = true; e.target.mute(); const f = e.target.getIframe(); f.tabIndex = -1; f.title = 'קטעים מההופעה'; e.target.playVideo(); }, onStateChange: e => state(i, e.data) } });
+        events: { onReady: e => { up[i] = true; e.target.mute(); const f = e.target.getIframe(); f.tabIndex = -1; f.title = t('קטעים מההופעה'); e.target.playVideo(); }, onStateChange: e => state(i, e.data) } });
     });
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
   };
@@ -190,13 +194,13 @@ if (!calm) {
   const begin = setInterval(() => { if (!document.documentElement.classList.contains('opening') && $('[data-view=home]').classList.contains('on')) { clearInterval(begin); setTimeout(once, 600); } }, 300);
   document.addEventListener('visibilitychange', sync);
   // a click on the picture continues from the same moment; the button below opens the show from its start
-  $('#play').addEventListener('click', e => { const t = up[front] ? Math.floor(pl[front].getCurrentTime()) : 0; if (t > 5) e.currentTarget.href = 'https://www.youtube.com/watch?v=' + VID + '&t=' + t + 's'; });
+  $('#play').addEventListener('click', e => { const s = up[front] ? Math.floor(pl[front].getCurrentTime()) : 0; if (s > 5) e.currentTarget.href = 'https://www.youtube.com/watch?v=' + VID + '&t=' + s + 's'; });
 }
 
 // Hero video
 const stage = $('.stage'), loop = $('#loop'), intro = $('#intro'), still = $('#still');
 let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mark = () => { still.textContent = stopped ? '▶' : '❚❚'; still.setAttribute('aria-label', stopped ? 'הפעלת וידאו הרקע' : 'עצירת וידאו הרקע'); };
+const mark = () => { still.textContent = stopped ? '▶' : '❚❚'; label(still, stopped ? 'הפעלת וידאו הרקע' : 'עצירת וידאו הרקע'); };
 const run = () => { if (!stopped && !document.hidden && $('[data-view=home]').classList.contains('on')) loop.play().catch(() => {}); };
 // Opening order: logo intro, then the site. The loop starts loading only once the intro plays, so it cannot slow it down
 const root = document.documentElement, cover = $('#opening');

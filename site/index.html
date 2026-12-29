@@ -8,7 +8,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Heebo:wght@400;700&display=swap">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
-<script>/* before the first paint: cover the home page so the logo intro is the first thing seen */
+<script>/* language: ?lang= in the address, then the visitor's last choice, then Hebrew. The texts themselves are in i18n.js */
+(function(h){var l=(/[?&]lang=(he|en|de)\b/.exec(location.search)||[])[1];try{l=l||localStorage.getItem('morph-lang')}catch(e){}
+if(l==='en'||l==='de'){h.lang=l;h.dir='ltr';h.classList.add('tr');setTimeout(function(){h.classList.remove('tr')},3000)}})(document.documentElement);
+/* before the first paint: cover the home page so the logo intro is the first thing seen */
 if(!/^#(about|booking|school|questionnaire)$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('opening');setTimeout(function(){document.documentElement.classList.remove('opening')},12000)}</script>
 </head>
 <body>
@@ -18,6 +21,7 @@ if(!/^#(about|booking|school|questionnaire)$/.test(location.hash)&&!matchMedia('
 
 <header><div class="w">
  <a class="mark" href="#home" aria-label="MORPH, לדף הבית"><img src="img/logo.png" width="900" height="223" alt=""></a>
+ <div id="lang" role="group" aria-label="בחירת שפה"><button type="button" value="he" lang="he" title="עברית" aria-pressed="true">עב</button><button type="button" value="en" lang="en" title="English" aria-pressed="false">EN</button><button type="button" value="de" lang="de" title="Deutsch" aria-pressed="false">DE</button></div>
  <button id="menu" aria-label="תפריט" aria-expanded="false" aria-controls="nav">☰</button>
  <nav id="nav">
   <a href="#home">בית</a><a href="#about">הסיפור</a><a href="#booking" dir="ltr">Book me</a><a href="#school">ליווי אישי</a><a href="#questionnaire" dir="ltr">Suitability Questionnaire</a>
@@ -183,6 +187,7 @@ if(!/^#(about|booking|school|questionnaire)$/.test(location.hash)&&!matchMedia('
 </div>
 
 <script src="questions.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
